@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FAQ Acordeão para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Perguntas frequentes<br><span>que abrem e fecham</span></h1>
+      <p>18 modelos de FAQ acordeão prontos para o seu site: clique nas perguntas para testar ao vivo, escolha o estilo que combina com o projeto e copie o HTML, o CSS e o JavaScript.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>modelos</span></div>
+      <div class="stat"><b>4</b><span>categorias</span></div>
+      <div class="stat"><b>3</b><span>códigos por modelo</span></div>
+    </div>
+  </header>
+
+  <div class="barra">
+    <div class="busca-linha">
+      <label class="busca">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar modelo… ex.: degradê, escuro, numerado" aria-label="Buscar modelo de FAQ">
+      </label>
+      <label class="toggle-comportamento"><input type="checkbox" id="fecharOutros" checked> Fechar os outros ao abrir</label>
+      <button class="btn-tema" id="btnTema" type="button" aria-label="Alternar tema claro e escuro">◐ Tema</button>
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria"></nav>
+  </div>
+
+  <p class="contagem" id="contagem"></p>
+  <main class="grade" id="grade"></main>
+
+  <section class="como">
+    <h2>Como usar no seu site</h2>
+    <div class="passos">
+      <div class="passo"><b class="num">1</b><h3>Cole o HTML</h3><p>Coloque o código HTML na parte da página onde as perguntas vão aparecer e troque os textos pelas perguntas reais do negócio.</p></div>
+      <div class="passo"><b class="num">2</b><h3>Cole o CSS</h3><p>Coloque o CSS no seu <code>style.css</code>. Para mudar a cor principal, basta trocar o valor de <code>--faq-cor</code> na primeira linha.</p></div>
+      <div class="passo"><b class="num">3</b><h3>Cole o JavaScript</h3><p>Coloque o JavaScript no seu <code>script.js</code> (ou antes do <code>&lt;/body&gt;</code>). É ele que abre e fecha cada resposta com animação.</p></div>
+    </div>
+    <p class="dica"><strong>Dicas:</strong> para adicionar mais perguntas, copie um bloco <code>faq-item</code> inteiro e cole abaixo do anterior. Os modelos marcados como “sem JavaScript” usam as tags <code>&lt;details&gt;</code> e <code>&lt;summary&gt;</code> do próprio HTML — funcionam só com HTML + CSS. Em “Ver código” você também pode trocar a cor do modelo antes de copiar.</p>
+  </section>
+
+  <footer>FAQ Acordeão para Site — clique, copie e cole no seu projeto.</footer>
+</div>
+
+<div class="modal-fundo" id="modalFundo" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <div class="modal">
+    <div class="modal-topo">
+      <div><h2 id="modalTitulo"></h2><p class="desc" id="modalDesc"></p></div>
+      <button class="fechar" id="btnFechar" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="controles">
+      <label class="controle">Cor principal <input type="color" id="corPrincipal"></label>
+      <label class="controle" id="controleCor2">Segunda cor <input type="color" id="corSegunda"></label>
+      <label class="controle" id="controleComportamento"><input type="checkbox" id="modalFecharOutros" checked> Fechar os outros ao abrir</label>
+    </div>
+    <div class="previa" id="modalPrevia"></div>
+    <div class="bloco-codigo">
+      <div class="bloco-topo"><b>HTML</b><button class="btn-copiar-bloco" type="button" data-copiar="html">Copiar HTML</button></div>
+      <pre><code id="codigoHtml"></code></pre>
+    </div>
+    <div class="bloco-codigo">
+      <div class="bloco-topo"><b>CSS</b><button class="btn-copiar-bloco" type="button" data-copiar="css">Copiar CSS</button></div>
+      <pre><code id="codigoCss"></code></pre>
+    </div>
+    <div class="bloco-codigo">
+      <div class="bloco-topo"><b>JAVASCRIPT</b><button class="btn-copiar-bloco" type="button" data-copiar="js">Copiar JavaScript</button></div>
+      <pre><code id="codigoJs"></code></pre>
+    </div>
+    <button class="copiar-tudo" id="btnCopiarTudo" type="button">Copiar os três códigos juntos</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
